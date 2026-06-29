@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Porch — just your friends, nothing else</title>
+<meta name="description" content="A small, private feed of the people you actually know. No ads. No reels. No suggested strangers. No algorithm — just your friends, newest first." />
+
+<!-- Social preview -->
+<meta property="og:title" content="Porch — just your friends, nothing else" />
+<meta property="og:description" content="A small, private feed of the people you actually know. No ads. No reels. No algorithm." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #FBF8F3;
+    --bg-warm: #F6EFE4;
+    --ink: #211E1A;
+    --muted: #6E6457;
+    --line: #E8E0D4;
+    --card: #FFFFFF;
+    --accent: #B5532F;
+    --accent-deep: #9C4327;
+    --sage: #5C7359;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(33,30,26,.04), 0 18px 40px -24px rgba(33,30,26,.28);
+    --maxw: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(140%) blur(10px);
+    background: rgba(251, 248, 243, 0.78);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .mark {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .btn {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 11px 20px;
+    background: var(--accent-deep);
+    color: #fff;
+    text-decoration: none;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow: 0 8px 20px -10px rgba(156, 67, 39, .7);
+  }
+  .btn:hover { transform: translateY(-1px); background: #8a3a22; }
+  .btn:active { transform: translateY(0); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+    padding: 11px 8px;
+  }
+  .btn.ghost:hover { color: var(--accent-deep); background: transparent; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 64px 0 84px;
+  }
+  .glow {
+    position: absolute;
+    top: -180px; right: -120px;
+    width: 620px; height: 620px;
+    background: radial-gradient(circle at center, rgba(181,83,47,.16), rgba(181,83,47,0) 62%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-deep);
+    background: var(--bg-warm);
+    border: 1px solid var(--line);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 0 4px rgba(92,115,89,.18);
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+  }
+  h1 .soft { color: var(--accent); font-style: italic; font-weight: 400; }
+  .lede {
+    font-size: clamp(17px, 2.1vw, 19.5px);
+    color: var(--muted);
+    margin: 22px 0 22px;
+    max-width: 30em;
+  }
+
+  .nots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
+  }
+  .nots span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    position: relative;
+  }
+  .nots span::after {
+    content: "";
+    position: absolute;
+    left: 12px; right: 12px; top: 50%;
+    height: 1.5px;
+    background: var(--accent);
+    opacity: .55;
+    transform: rotate(-2deg);
+  }
+
+  /* ---------- Form ---------- */
+  .signup { max-width: 440px; }
+  .field-row {
+    display: flex;
+    gap: 10px;
+  }
+  input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  input[type="email"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(181,83,47,.12);
+  }
+  .submit {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 14px 22px;
+    background: var(--accent-deep);
+    color: #fff;
+    transition: transform .15s ease, background .2s ease;
+    box-shadow: 0 10px 24px -12px rgba(156, 67, 39, .8);
+  }
+  .submit:hover { transform: translateY(-1px); background: #8a3a22; }
+
+  .intent {
+    margin-top: 16px;
+  }
+  .intent-label {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 9px;
+    font-weight: 500;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s ease;
+    user-select: none;
+  }
+  .pill span:hover { border-color: #d6c9b5; }
+  .pill input:checked + span {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: #fff;
+  }
+  .pill input:focus-visible + span {
+    box-shadow: 0 0 0 3px rgba(181,83,47,.25);
+  }
+
+  .reassure {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .success {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    max-width: 440px;
+    box-shadow: var(--shadow);
+  }
+  .success.show { display: block; animation: fadeUp .5s ease forwards; }
+  .success h3 { font-size: 23px; margin-bottom: 8px; }
+  .success p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .share {
+    font-size: 14px;
+    color: var(--accent-deep);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 999px;
+    display: inline-block;
+    transition: background .2s ease;
+  }
+  .share:hover { background: var(--bg-warm); }
+
+  /* ---------- Phone mockup ---------- */
+  .phone-col { display: flex; justify-content: center; }
+  .phone {
+    position: relative;
+    width: 290px;
+    background: #2a2723;
+    border-radius: 42px;
+    padding: 11px;
+    box-shadow: 0 40px 80px -30px rgba(33,30,26,.5), 0 0 0 1px rgba(0,0,0,.05);
+    transform: rotate(1.4deg);
+  }
+  .screen {
+    background: var(--bg);
+    border-radius: 32px;
+    overflow: hidden;
+    height: 580px;
+  }
+  .screen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px 12px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .screen-top .logo {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .screen-top .day { font-size: 12px; color: var(--muted); }
+  .feed { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .post {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+  }
+  .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    flex: 0 0 auto;
+  }
+  .post-name { font-size: 14px; font-weight: 600; line-height: 1.1; }
+  .post-time { font-size: 11.5px; color: var(--muted); }
+  .post-text { font-size: 13.5px; color: var(--ink); margin: 0 0 10px; }
+  .photo {
+    height: 92px;
+    border-radius: 11px;
+  }
+  .ph-a { background: linear-gradient(135deg, #e9b894, #c87b4f); }
+  .ph-b { background: linear-gradient(135deg, #9fb8c9, #6f93ad); }
+
+  /* ---------- Sections ---------- */
+  .band {
+    background: var(--bg-warm);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 76px 0;
+  }
+  .band .narrow { max-width: 640px; }
+  .band h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 18px; }
+  .band p { font-size: 18px; color: var(--muted); margin: 0; }
+  .band p .hl { color: var(--ink); font-weight: 500; }
+
+  .features { padding: 86px 0; }
+  .section-head { text-align: center; max-width: 600px; margin: 0 auto 52px; }
+  .section-head h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 14px; }
+  .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ficon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--bg-warm);
+    color: var(--accent-deep);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+  }
+  .feature h3 { font-size: 21px; margin-bottom: 9px; }
+  .feature p { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+  /* ---------- Closing ---------- */
+  .closing {
+    text-align: center;
+    padding: 90px 0 30px;
+  }
+  .closing h2 { font-size: clamp(30px, 4.5vw, 46px); margin-bottom: 16px; }
+  .closing p { color: var(--muted); font-size: 18px; max-width: 34em; margin: 0 auto 30px; }
+
+  footer {
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  footer .brand { justify-content: center; margin-bottom: 8px; font-size: 18px; }
+
+  /* ---------- Reveal animation ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; animation: none !important; }
+    .phone { transform: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .phone-col { order: -1; }
+    .phone { transform: none; width: 270px; }
+    .cards { grid-template-columns: 1fr; }
+    .hero { padding: 44px 0 64px; }
+  }
+  @media (max-width: 480px) {
+    .field-row { flex-direction: column; }
+    .submit { width: 100%; }
+    .nav-inner .btn.ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5V20h14v-9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Porch
+    </a>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <a class="btn ghost" href="#how">How it works</a>
+      <a class="btn" href="#join" id="nav-cta">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<span id="top"></span>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><span class="dot"></span> Now building · join the waitlist</span>
+      <h1 class="reveal" style="animation-delay:.05s">Just your friends.<br /><span class="soft">Nothing else.</span></h1>
+      <p class="lede reveal" style="animation-delay:.12s">
+        Porch is a small, private feed of the people you actually know — in order, newest first.
+        No algorithm deciding what you see. No strangers. No noise.
+      </p>
+      <div class="nots reveal" style="animation-delay:.18s" aria-label="Things Porch does not have">
+        <span>Reels</span>
+        <span>Ads</span>
+        <span>Suggested for you</span>
+        <span>The algorithm</span>
+      </div>
+
+      <!-- Signup -->
+      <form class="signup reveal" id="join" style="animation-delay:.24s"
+            action="https://formspree.io/f/YOUR_ID" method="POST">
+        <div class="field-row">
+          <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" />
+          <button type="submit" class="submit">Save my spot</button>
+        </div>
+
+        <div class="intent">
+          <div class="intent-label">Be honest — would you actually use this?</div>
+          <div class="pills">
+            <label class="pill">
+              <input type="radio" name="intent" value="would_switch" />
+              <span>I'd switch from my current app</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="intent" value="maybe" />
+              <span>Maybe</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="intent" value="curious" />
+              <span>Just curious</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="reassure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="#5C7359" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          No spam, ever. One email when it opens.
+        </p>
+      </form>
+
+      <!-- Success state -->
+      <div class="success" id="success" role="status" aria-live="polite">
+        <h3>You're on the porch. 🌿</h3>
+        <p>We'll send exactly one email the day it opens. Thanks for helping us prove this should exist.</p>
+        <a class="share" href="#" id="share-btn">Know someone who'd love this? →</a>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="phone-col reveal" style="animation-delay:.2s">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top">
+            <span class="logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5V20h14v-9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Porch
+            </span>
+            <span class="day">Sunday</span>
+          </div>
+          <div class="feed">
+            <div class="post">
+              <div class="post-head">
+                <div class="avatar" style="background:#5C7359">M</div>
+                <div><div class="post-name">Maya</div><div class="post-time">2 hours ago</div></div>
+              </div>
+              <p class="post-text">first tomatoes of the season 🍅</p>
+              <div class="photo ph-a"></div>
+            </div>
+            <div class="post">
+              <div class="post-head">
+                <div class="avatar" style="background:#9C4327">T</div>
+                <div><div class="post-name">Tyler</div><div class="post-time">5 hours ago</div></div>
+              </div>
+              <p class="post-text">we hiked Angels Landing this morning — worth every step</p>
+              <div class="photo ph-b"></div>
+            </div>
+            <div class="post">
+              <div class="post-head">
+                <div class="avatar" style="background:#B5532F">A</div>
+                <div><div class="post-name">Alyssa</div><div class="post-time">yesterday</div></div>
+              </div>
+              <p class="post-text">the sourdough finally worked!!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Problem ===== -->
+<section class="band">
+  <div class="wrap narrow reveal">
+    <h2>You opened the app to see your friends.</h2>
+    <p>
+      Instead: a wall of <span class="hl">reels you didn't ask for</span>, strangers you've never met,
+      and ads between every post. Somewhere in there, maybe, is the one person you actually
+      wanted to check on. Porch is just that person — and the rest of the people you love.
+    </p>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="features" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Small on purpose.</h2>
+      <p>Four rules, and we don't break them.</p>
+    </div>
+    <div class="cards">
+      <div class="feature reveal">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 19c0-2.4-1-4.2-2.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Only your people</h3>
+        <p>You see posts from friends you've added. That's the whole feed — no discover page, no rabbit holes, no one you didn't invite in.</p>
+      </div>
+      <div class="feature reveal" style="animation-delay:.06s">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>In order, always</h3>
+        <p>Newest first. Nothing reordered, boosted, buried, or "recommended for you." What happened most recently is what you see first.</p>
+      </div>
+      <div class="feature reveal" style="animation-delay:.12s">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>No ads. No reels.</h3>
+        <p>We don't sell your attention to anyone. There's nothing to scroll past to get to your friends, because there's nothing else here.</p>
+      </div>
+      <div class="feature reveal" style="animation-delay:.18s">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Private by default</h3>
+        <p>Every account is private — that's the only setting. What you post is for the people you chose, and no one else. Ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Closing ===== -->
+<section class="band">
+  <div class="wrap closing reveal">
+    <h2>Want this to exist?</h2>
+    <p>We're building it for real. Add your email and tell us if you'd actually switch — that's the whole reason it gets made.</p>
+    <a class="btn" href="#join" id="closing-cta">Save my spot</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5V20h14v-9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Porch
+    </a>
+    <div>A quieter place for the people you love. · © 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Smooth-scroll the CTAs to the form and focus the email field
+  function focusForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('join');
+    if (form.style.display === 'none') return; // already submitted
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => form.querySelector('input[type=email]').focus(), 500);
+  }
+  ['nav-cta', 'closing-cta'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', focusForm);
+  });
+
+  // Form submit (Formspree AJAX, with graceful fallback before it's configured)
+  const form = document.getElementById('join');
+  const success = document.getElementById('success');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const action = form.getAttribute('action');
+    const configured = !action.includes('YOUR_ID');
+    try {
+      if (configured) {
+        const res = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('submit failed');
+      } else {
+        console.info('[Porch] Form not wired yet — set the Formspree ID in the <form action>. Showing demo confirmation.');
+      }
+      form.style.display = 'none';
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      alert("Hmm, that didn't go through. Mind trying again?");
+    }
+  });
+
+  // Share button
+  document.getElementById('share-btn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const shareData = {
+      title: 'Porch',
+      text: 'A social app that\'s just your friends — no ads, no reels, no algorithm. Joining the waitlist:',
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) { await navigator.share(shareData); }
+      else {
+        await navigator.clipboard.writeText(window.location.href);
+        e.target.textContent = 'Link copied — go share it! ✓';
+      }
+    } catch (_) { /* user dismissed */ }
+  });
+</script>
+</body>
+</html>
